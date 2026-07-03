@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delhivery — From Logistics Company to India's Data Infrastructure</title>
+  <meta name="description" content="Evidence-first research: Has Delhivery quietly built one of India's strongest AI + logistics data moats? Every claim sourced. No assumptions." />
+  <meta property="og:title" content="Delhivery — India's Data Infrastructure" />
+  <meta property="og:description" content="Evidence-first research on Delhivery's AI + logistics data moat. Naksha LLM, 3.6B+ shipments, 1B daily GPS pings." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: #050505;
+      color: #FAFAFA;
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+    .accent { color: #FFD100; }
+    .muted { color: #8A8A8A; }
+    .success { color: #16C784; }
+    .warn { color: #F4A261; }
+
+    /* ── NAV ── */
+    .dv-nav {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(5,5,5,.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+      display: flex; align-items: center; gap: 2px;
+      padding: 0 24px; height: 46px;
+      overflow-x: auto; white-space: nowrap;
+    }
+    .dv-nav::-webkit-scrollbar { display: none; }
+    .dv-nav button {
+      background: none; border: none; color: #555;
+      font-size: 11px; font-family: 'IBM Plex Mono', monospace;
+      padding: 5px 10px; cursor: pointer;
+      border-radius: 4px; transition: all .15s;
+      letter-spacing: .04em; text-transform: uppercase;
+    }
+    .dv-nav button:hover { color: #FFD100; background: rgba(255,209,0,.07); }
+    .dv-nav button.active { color: #FFD100; background: rgba(255,209,0,.1); }
+    .dv-nav-dot { color: rgba(255,255,255,.12); font-size: 10px; padding: 0 2px; }
+
+    /* ── LAYOUT ── */
+    .dv-section { padding: 88px 24px; max-width: 780px; margin: 0 auto; }
+    .dv-section-wide { padding: 88px 24px; max-width: 960px; margin: 0 auto; }
+    .dv-divider { height: 1px; background: rgba(255,255,255,.06); max-width: 780px; margin: 0 auto; }
+
+    /* ── HERO ── */
+    .dv-hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center; padding: 60px 24px;
+      position: relative; overflow: hidden;
+    }
+    #hero-canvas {
+      position: absolute; inset: 0; pointer-events: none; opacity: .6;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(255,209,0,.07);
+      border: 1px solid rgba(255,209,0,.2);
+      border-radius: 100px; padding: 5px 14px;
+      font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+      color: #FFD100; margin-bottom: 28px;
+      position: relative; z-index: 1;
+      letter-spacing: .06em; text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: clamp(56px, 11vw, 100px);
+      font-weight: 700; letter-spacing: -.04em; line-height: 1;
+      background: linear-gradient(160deg, #FAFAFA 50%, #4a4a4a);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative; z-index: 1;
+    }
+    .hero-sub {
+      font-size: clamp(14px, 2.5vw, 18px);
+      color: #8A8A8A; margin-top: 18px; max-width: 500px;
+      position: relative; z-index: 1; letter-spacing: .01em;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 36px; left: 50%;
+      transform: translateX(-50%);
+      color: #444; font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      z-index: 1; animation: fadeUp 2s ease 1s both;
+    }
+    .hero-scroll .arrow { animation: bounce 1.5s ease infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(4px)} }
+    @keyframes fadeUp { from{opacity:0;transform:translateX(-50%) translateY(12px)} to{opacity:1;transform:translateX(-50%) translateY(0)} }
+    @keyframes fadeIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .hero-badge { animation: fadeIn .6s ease .1s both; }
+    .hero-title { animation: fadeIn .7s ease .25s both; }
+    .hero-sub { animation: fadeIn .7s ease .4s both; }
+
+    /* ── SECTION LABELS ── */
+    .dv-label {
+      font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: #FFD100; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .dv-label::before { content:''; display:block; width:20px; height:1px; background:#FFD100; }
+    .dv-h1 { font-size: clamp(30px, 4.5vw, 48px); font-weight: 700; letter-spacing: -.035em; line-height: 1.08; }
+    .dv-h2 { font-size: clamp(22px, 3vw, 34px); font-weight: 700; letter-spacing: -.025em; line-height: 1.15; }
+    .dv-h3 { font-size: 16px; font-weight: 600; letter-spacing: -.01em; }
+    .dv-body { font-size: 15px; color: #B0B0B0; line-height: 1.8; margin-top: 18px; }
+    .dv-body strong { color: #FAFAFA; font-weight: 600; }
+    .dv-body em { color: #D0D0D0; font-style: italic; }
+
+    /* ── CITE ── */
+    .cite {
+      display: inline-flex; align-items: center;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 4px; padding: 1px 6px;
+      font-size: 10px; font-family: 'IBM Plex Mono', monospace;
+      color: #555; margin-left: 4px; vertical-align: middle;
+      transition: all .15s;
+    }
+    .cite:hover { border-color: rgba(255,209,0,.3); color: #FFD100; }
+
+    /* ── QUESTION ── */
+    .question-block {
+      background: #0D0D0D;
+      border: 1px solid rgba(255,255,255,.07);
+      border-left: 3px solid #FFD100;
+      border-radius: 0 12px 12px 0;
+      padding: 28px; margin: 28px 0;
+      font-size: clamp(16px,2.2vw,20px); font-weight: 500;
+      color: #FAFAFA; letter-spacing: -.02em; line-height: 1.4;
+    }
+    .pull-quote {
+      font-size: clamp(19px,3vw,26px); font-weight: 600;
+      color: #FAFAFA;
+      border-left: 2px solid rgba(255,209,0,.35);
+      padding-left: 22px; margin: 28px 0; line-height: 1.4;
+    }
+
+    /* ── METRICS ── */
+    .metric-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(165px,1fr)); gap: 12px; margin-top: 36px; }
+    .metric-card {
+      background: #0F0F0F;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px; padding: 22px 18px;
+      position: relative; overflow: hidden;
+      transition: border-color .2s;
+    }
+    .metric-card:hover { border-color: rgba(255,209,0,.2); }
+    .metric-card::before {
+      content:''; position:absolute; top:0; left:0; right:0; height:1px;
+      background: linear-gradient(90deg,transparent,rgba(255,209,0,.25),transparent);
+    }
+    .metric-label { font-size: 10px; font-family:'IBM Plex Mono',monospace; color:#555; letter-spacing:.06em; text-transform:uppercase; }
+    .metric-value { font-size: 30px; font-weight:700; font-family:'IBM Plex Mono',monospace; color:#FAFAFA; margin:8px 0 6px; letter-spacing:-.03em; }
+    .metric-value.accent { color:#FFD100; }
+    .metric-src { font-size: 10px; color:#3a3a3a; line-height:1.4; }
+
+    /* ── TIMELINE ── */
+    .timeline { margin-top: 44px; position: relative; }
+    .timeline::before { content:''; position:absolute; left:0; top:10px; bottom:0; width:1px; background:rgba(255,255,255,.07); }
+    .tl-item { display:flex; gap:22px; padding:0 0 40px 0; cursor:pointer; }
+    .tl-item:last-child { padding-bottom:0; }
+    .tl-left { display:flex; flex-direction:column; align-items:flex-start; gap:6px; width:42px; flex-shrink:0; }
+    .tl-dot {
+      width:10px; height:10px; border-radius:50%;
+      background:#222; border:1.5px solid #444;
+      position:relative; z-index:1; flex-shrink:0;
+      transition:all .2s; margin-top:2px;
+    }
+    .tl-item:hover .tl-dot, .tl-item.active .tl-dot { background:#FFD100; border-color:#FFD100; box-shadow:0 0 10px rgba(255,209,0,.35); }
+    .tl-year { font-size:10px; font-family:'IBM Plex Mono',monospace; color:#FFD100; letter-spacing:.04em; }
+    .tl-content { flex:1; }
+    .tl-title { font-size:14px; font-weight:600; color:#FAFAFA; }
+    .tl-desc { font-size:13px; color:#777; margin-top:5px; line-height:1.6; }
+    .tl-badge { display:inline-block; background:rgba(255,209,0,.08); border:1px solid rgba(255,209,0,.15); color:#FFD100; font-size:9px; font-family:'IBM Plex Mono',monospace; border-radius:3px; padding:2px 6px; margin-top:6px; letter-spacing:.04em; }
+
+    /* ── REVENUE BARS ── */
+    .rev-bar-wrap { display:flex; flex-direction:column; gap:10px; margin-top:28px; }
+    .rev-bar-row { display:flex; align-items:center; gap:14px; }
+    .rev-bar-year { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8A8A; min-width:34px; }
+    .rev-bar-track { flex:1; background:rgba(255,255,255,.04); border-radius:3px; height:22px; overflow:hidden; }
+    .rev-bar-fill { height:100%; border-radius:3px; width:0; background:linear-gradient(90deg,rgba(255,209,0,.5),rgba(255,209,0,.85)); transition:width 1.2s cubic-bezier(.22,1,.36,1); }
+    .rev-bar-val { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#8A8A8A; min-width:80px; }
+    .rev-bar-row.highlight .rev-bar-val { color:#FFD100; }
+
+    /* ── FLYWHEEL ── */
+    .flywheel-node {
+      display:flex; align-items:flex-start; gap:14px;
+      padding:14px 18px;
+      background:#0A0A0A;
+      border:1px solid rgba(255,255,255,.06);
+      border-radius:10px; margin:4px 0;
+      transition:all .2s;
+    }
+    .flywheel-node:hover { border-color:rgba(255,209,0,.2); background:rgba(255,209,0,.03); }
+    .fw-num { font-size:11px; font-family:'IBM Plex Mono',monospace; color:#FFD100; min-width:22px; flex-shrink:0; padding-top:2px; }
+    .fw-text { font-size:14px; color:#B0B0B0; line-height:1.6; }
+    .fw-text strong { color:#FAFAFA; }
+    .fw-arrow { color:rgba(255,209,0,.3); font-size:13px; text-align:center; padding:3px 0 3px 18px; }
+
+    /* ── ADDRESS CARDS ── */
+    .address-card {
+      background:#0A0A0A; border:1px solid rgba(255,255,255,.07);
+      border-radius:10px; padding:18px;
+      font-family:'IBM Plex Mono',monospace; font-size:13px; color:#777;
+      margin:10px 0;
+    }
+    .address-card .problem { font-size:9px; color:#F4A261; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+
+    /* ── NAKSHA ── */
+    .naksha-highlight {
+      background:#0A0A0A; border:1px solid rgba(255,209,0,.18);
+      border-radius:12px; padding:24px; margin:28px 0;
+    }
+    .naksha-caps { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:10px; margin-top:18px; }
+    .naksha-cap { background:rgba(255,209,0,.03); border:1px solid rgba(255,209,0,.08); border-radius:8px; padding:14px; }
+    .naksha-cap-title { font-size:10px; color:#FFD100; font-family:'IBM Plex Mono',monospace; letter-spacing:.06em; margin-bottom:6px; }
+    .naksha-cap-desc { font-size:12px; color:#777; line-height:1.5; }
+    .naksha-api {
+      background:#0A0A0A; border:1px solid rgba(255,255,255,.06);
+      border-radius:10px; padding:18px; margin:8px 0; transition:border-color .2s;
+    }
+    .naksha-api:hover { border-color:rgba(255,209,0,.18); }
+    .api-name { font-family:'IBM Plex Mono',monospace; font-size:12px; color:#FFD100; }
+    .api-desc { font-size:13px; color:#777; margin-top:5px; line-height:1.6; }
+    .no-data-box { margin-top:22px; padding:16px; background:#0A0A0A; border:1px solid rgba(244,162,97,.18); border-radius:10px; }
+    .no-data-box .label { font-size:9px; color:#F4A261; font-family:'IBM Plex Mono',monospace; letter-spacing:.08em; margin-bottom:8px; }
+    .no-data-box p { font-size:13px; color:#666; line-height:1.6; }
+
+    /* ── MOAT CARDS ── */
+    .moat-card {
+      background:#0A0A0A; border:1px solid rgba(255,255,255,.06);
+      border-radius:12px; padding:22px; margin:12px 0;
+      display:flex; gap:18px; transition:border-color .2s;
+    }
+    .moat-card:hover { border-color:rgba(255,209,0,.15); }
+    .moat-icon { font-size:22px; flex-shrink:0; padding-top:2px; }
+    .moat-title { font-size:14px; font-weight:600; color:#FAFAFA; }
+    .moat-body { font-size:13px; color:#777; margin-top:6px; line-height:1.7; }
+    .conf-badge {
+      display:inline-flex; align-items:center; gap:4px;
+      font-size:9px; font-family:'IBM Plex Mono',monospace;
+      padding:3px 8px; border-radius:4px; margin-top:10px;
+      letter-spacing:.04em;
+    }
+    .conf-high { background:rgba(22,199,132,.08); color:#16C784; border:1px solid rgba(22,199,132,.18); }
+    .conf-med { background:rgba(244,162,97,.08); color:#F4A261; border:1px solid rgba(244,162,97,.18); }
+
+    /* ── STRENGTHS / WEAKNESSES ── */
+    .sw-item { padding:16px 0; border-bottom:1px solid rgba(255,255,255,.05); }
+    .sw-item:last-child { border-bottom:none; }
+    .sw-title { font-size:14px; font-weight:600; color:#FAFAFA; }
+    .sw-body { font-size:13px; color:#666; margin-top:5px; line-height:1.6; }
+
+    /* ── COMP TABLE ── */
+    .table-wrap { overflow-x:auto; margin-top:28px; }
+    .comp-table { width:100%; border-collapse:collapse; font-size:12px; min-width:680px; }
+    .comp-table th {
+      font-family:'IBM Plex Mono',monospace; font-size:10px;
+      text-transform:uppercase; letter-spacing:.06em;
+      color:#555; padding:12px 10px; text-align:left;
+      border-bottom:1px solid rgba(255,255,255,.08); white-space:nowrap;
+    }
+    .comp-table td { padding:11px 10px; border-bottom:1px solid rgba(255,255,255,.04); vertical-align:top; }
+    .comp-table tr:hover td { background:rgba(255,255,255,.015); }
+    .comp-table .feature-col { color:#666; font-size:11px; }
+    .comp-table .delhivery-col { color:#FFD100; font-weight:600; background:rgba(255,209,0,.025); }
+    .check { color:#16C784; } .partial { color:#F4A261; } .cross { color:#333; }
+    .unk { color:#333; font-family:'IBM Plex Mono',monospace; font-size:10px; }
+
+    /* ── UNKNOWNS ── */
+    .unknown-item { display:flex; align-items:flex-start; gap:16px; padding:13px 0; border-bottom:1px solid rgba(255,255,255,.04); }
+    .unknown-item:last-child { border-bottom:none; }
+    .unknown-label { font-size:13px; color:#FAFAFA; font-weight:500; min-width:200px; flex-shrink:0; }
+    .unknown-val { font-family:'IBM Plex Mono',monospace; font-size:11px; color:#444; }
+
+    /* ── FUTURE ── */
+    .future-block { padding:24px; background:#0A0A0A; border-radius:12px; margin:14px 0; }
+    .future-block p { font-size:14px; color:#B0B0B0; line-height:1.8; }
+    .future-ev { border:1px solid rgba(22,199,132,.18); }
+    .future-ev .future-label { font-size:10px; color:#16C784; font-family:'IBM Plex Mono',monospace; letter-spacing:.08em; margin-bottom:14px; }
+    .future-an { border:1px solid rgba(244,162,97,.18); }
+    .future-an .future-label { font-size:10px; color:#F4A261; font-family:'IBM Plex Mono',monospace; letter-spacing:.08em; margin-bottom:14px; }
+    .future-hy { border:1px solid rgba(255,255,255,.07); }
+    .future-hy .future-label { font-size:10px; color:#555; font-family:'IBM Plex Mono',monospace; letter-spacing:.08em; margin-bottom:14px; }
+    .future-hy p { color:#555; }
+
+    /* ── SOURCES ── */
+    .source-group { margin:28px 0; }
+    .source-group-title { font-size:10px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.1em; color:#FFD100; margin-bottom:14px; border-bottom:1px solid rgba(255,255,255,.05); padding-bottom:8px; }
+    .source-item { display:flex; align-items:flex-start; gap:10px; padding:9px 0; border-bottom:1px solid rgba(255,255,255,.04); font-size:13px; color:#666; }
+    .source-item:last-child { border-bottom:none; }
+    .source-dot { width:4px; height:4px; background:#2a2a2a; border-radius:50%; margin-top:8px; flex-shrink:0; }
+    .disclaimer { margin-top:36px; padding:18px; background:#0A0A0A; border:1px solid rgba(255,255,255,.06); border-radius:8px; font-size:10px; color:#3a3a3a; font-family:'IBM Plex Mono',monospace; line-height:1.7; letter-spacing:.02em; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 600px) {
+      .dv-section, .dv-section-wide { padding: 60px 18px; }
+      .unknown-label { min-width: 140px; }
+      .metric-value { font-size: 26px; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="dv-nav">
+  <button onclick="scrollTo('hero')" class="active" id="nav-hero">DELHIVERY</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('question')" id="nav-question">QUESTION</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('timeline')" id="nav-timeline">TIMELINE</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('scale')" id="nav-scale">SCALE</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('flywheel')" id="nav-flywheel">FLYWHEEL</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('address')" id="nav-address">ADDRESS</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('naksha')" id="nav-naksha">NAKSHA</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('moat')" id="nav-moat">MOAT</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('competitive')" id="nav-competitive">COMPARE</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('unknowns')" id="nav-unknowns">UNKNOWNS</button>
+  <span class="dv-nav-dot">·</span>
+  <button onclick="scrollTo('sources')" id="nav-sources">SOURCES</button>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="dv-hero" id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-badge">▣ Evidence-First Research · June 2026</div>
+  <h1 class="hero-title">Delhivery</h1>
+  <p class="hero-sub">From logistics company to India's data infrastructure</p>
+  <div class="hero-scroll">
+    <span>scroll to explore</span>
+    <span class="arrow">↓</span>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 01 THE QUESTION ═══════════ -->
+<section class="dv-section reveal" id="question">
+  <div class="dv-label">01 — The Question</div>
+  <h2 class="dv-h1">Why would a logistics company build an LLM?</h2>
+  <div class="question-block">
+    In June 2026, on its 15th anniversary, Delhivery opened something it had quietly built for years of internal use: a commercial AI-native mapping platform, powered by a proprietary geospatial reasoning model called <span class="accent">Naksha LLM</span>.
+  </div>
+  <p class="dv-body">
+    This is not a software company pivoting to logistics. It's a logistics company that accumulated 15 years of delivery telemetry, address corrections, GPS signal, landmark data, and delivery-failure learnings — then turned that operational corpus into an AI product.
+  </p>
+  <p class="dv-body">
+    The question this research attempts to answer — through evidence, not opinion:
+  </p>
+  <div class="pull-quote">
+    Has Delhivery quietly built one of India's strongest AI + logistics data moats?
+  </div>
+  <p class="dv-body muted">We don't answer this yet. First, the evidence.</p>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 02 TIMELINE ═══════════ -->
+<section class="dv-section reveal" id="timeline">
+  <div class="dv-label">02 — Evolution</div>
+  <h2 class="dv-h2">14 years, one compounding trajectory</h2>
+  <p class="dv-body">From food deliveries in Gurgaon to India's first AI-native geospatial infrastructure provider.</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2011</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Founded as SSN Logistics Ltd</div>
+        <div class="tl-desc">Sahil Barua, Mohit Tandon, Bhavesh Manglani, Suraj Saharan & Kapil Bharati start hyperlocal delivery in Gurgaon. First e-commerce client: Urban Touch (June 2011).</div>
+        <span class="tl-badge">Wikipedia · Grokipedia</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2012</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">$1.5M Series A · Flipkart partnership</div>
+        <div class="tl-desc">Times Internet leads Series A. Strategic partnership with Flipkart for last-mile delivery — the inflection point that accelerated national network build-out.</div>
+        <span class="tl-badge">Grokipedia</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2013</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Rebranded to Delhivery · Supply chain tech</div>
+        <div class="tl-desc">Pivots to full-service e-commerce logistics. Launches Godam (WMS), FALCON, and vendor panel — early signals of a tech-first architecture.</div>
+        <span class="tl-badge">Motilal Oswal IC Note</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2014–18</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">National expansion · ML investments</div>
+        <div class="tl-desc">100+ cities by 2014. Launches Netplan (proprietary network design tool). Invests in automated sortation. Begins building proprietary routing and ETA models.</div>
+        <span class="tl-badge">Motilal Oswal · Grokipedia</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2019</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">$413M Series F · Unicorn at $1.5B</div>
+        <div class="tl-desc">SoftBank Vision Fund leads. Carlyle Group, Fosun International participate. CPP Investments adds $150M. Unicorn status achieved. 12,000+ pin codes covered.</div>
+        <span class="tl-badge">Grokipedia · Wikipedia</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2021</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Spoton acquisition · $277M pre-IPO</div>
+        <div class="tl-desc">Acquires Spoton Logistics for ₹1,600 Cr (August 2021) — instantly enters B2B PTL freight. Acquires Transition Robotics (Dec 2021). Fidelity leads $277M pre-IPO round at ~$3B valuation.</div>
+        <span class="tl-badge">Wikipedia · pestel-analysis.com</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2022</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">IPO on BSE & NSE · ₹5,235 Cr raised</div>
+        <div class="tl-desc">Listed May 2022 at ₹487/share. ₹5,235 Cr raised. Pre-IPO total VC funding: ~$1.69B. Access to public capital funds next-phase infrastructure.</div>
+        <span class="tl-badge">Wikipedia · startupintros.com</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2023–24</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Path to profitability · Address intelligence build</div>
+        <div class="tl-desc">Largest gateway (Lonad, Maharashtra) goes live: 196 docking stations, 1,600+ vehicles/day. Company internally deploys AI-native address intelligence to replace all third-party mapping providers across business lines.</div>
+        <span class="tl-badge">Motilal Oswal · markhub24.com</span>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-year">2025</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Ecom Express acquisition · First full-year profitability</div>
+        <div class="tl-desc">Acquires 99.4% of Ecom Express for ₹1,410 Cr (April 2025). FY25 = first full year of PAT profitability: ₹162 Cr profit vs ₹249 Cr loss in FY24.</div>
+        <span class="tl-badge">ICICI Direct · pestel-analysis.com</span>
+      </div>
+    </div>
+    <div class="tl-item active">
+      <div class="tl-left"><div class="tl-year">2026</div><div class="tl-dot"></div></div>
+      <div class="tl-content">
+        <div class="tl-title">Delhivery Maps + Naksha LLM → commercial launch</div>
+        <div class="tl-desc">June 2026, 15th anniversary: internal mapping infrastructure launched commercially. Naksha LLM — proprietary geospatial reasoning model — powers the platform. FY26 revenue: ₹10,486 Cr (+17% YoY).</div>
+        <span class="tl-badge">Delhivery Press Release · Inc42</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 03 SCALE ═══════════ -->
+<section class="dv-section reveal" id="scale">
+  <div class="dv-label">03 — The Scale</div>
+  <h2 class="dv-h2">Only verified metrics. Every number sourced.</h2>
+  <p class="dv-body">Published figures from company disclosures, press releases, or analyst reports citing company data. Unverified claims are excluded.</p>
+
+  <div class="metric-grid">
+    <div class="metric-card">
+      <div class="metric-label">Cumulative shipments</div>
+      <div class="metric-value accent">3.6B+</div>
+      <div class="metric-src">Company disclosure via miracuves.com · early 2026</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Daily GPS pings</div>
+      <div class="metric-value accent">1B+</div>
+      <div class="metric-src">Delhivery Press Release, June 2026</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Active vehicles</div>
+      <div class="metric-value accent">100K+</div>
+      <div class="metric-src">Delhivery Maps launch press release</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Pin codes served</div>
+      <div class="metric-value accent">18,800+</div>
+      <div class="metric-src">Grokipedia citing Annual Report, Mar 31 2025</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Cities served</div>
+      <div class="metric-value accent">2,300+</div>
+      <div class="metric-src">Motilal Oswal IC Note, July 2025</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Automated sort centers</div>
+      <div class="metric-value accent">45</div>
+      <div class="metric-src">Annual Report, March 31 2025</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Fulfillment centers</div>
+      <div class="metric-value accent">85+</div>
+      <div class="metric-src">Motilal Oswal IC Note, July 2025</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-label">Active customers</div>
+      <div class="metric-value accent">52K+</div>
+      <div class="metric-src">Machine Maker citing Delhivery, June 2026</div>
+    </div>
+  </div>
+
+  <h3 class="dv-h3" style="margin-top:48px;margin-bottom:6px;">Revenue from services</h3>
+  <p style="font-size:11px;color:#3a3a3a;font-family:'IBM Plex Mono',monospace;margin-bottom:20px;letter-spacing:.04em;">SOURCE: ICICI DIRECT · INDIAN STARTUP NEWS · MOTILAL OSWAL · COMPANY PRESS RELEASES</p>
+
+  <div class="rev-bar-wrap" id="rev-bars">
+    <div class="rev-bar-row">
+      <div class="rev-bar-year">FY22</div>
+      <div class="rev-bar-track"><div class="rev-bar-fill" data-pct="65.6"></div></div>
+      <div class="rev-bar-val">₹6,882 Cr</div>
+    </div>
+    <div class="rev-bar-row">
+      <div class="rev-bar-year">FY23</div>
+      <div class="rev-bar-track"><div class="rev-bar-fill" data-pct="68.9"></div></div>
+      <div class="rev-bar-val">₹7,225 Cr</div>
+    </div>
+    <div class="rev-bar-row">
+      <div class="rev-bar-year">FY24</div>
+      <div class="rev-bar-track"><div class="rev-bar-fill" data-pct="81.9"></div></div>
+      <div class="rev-bar-val">₹8,594 Cr</div>
+    </div>
+    <div class="rev-bar-row">
+      <div class="rev-bar-year">FY25</div>
+      <div class="rev-bar-track"><div class="rev-bar-fill" data-pct="85.1"></div></div>
+      <div class="rev-bar-val">₹8,932 Cr</div>
+    </div>
+    <div class="rev-bar-row highlight">
+      <div class="rev-bar-year">FY26</div>
+      <div class="rev-bar-track"><div class="rev-bar-fill" data-pct="100"></div></div>
+      <div class="rev-bar-val">₹10,486 Cr</div>
+    </div>
+  </div>
+  <p style="font-size:11px;color:#3a3a3a;margin-top:14px;">FY22–FY23 screener.in · FY24 pestel-analysis.com · FY25 company press release via miracuves.com · FY26 Inc42 & Indian Startup News (company press release)</p>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 04 FLYWHEEL ═══════════ -->
+<section class="dv-section reveal" id="flywheel">
+  <div class="dv-label">04 — The Data Flywheel</div>
+  <h2 class="dv-h2">Operational data that compounds</h2>
+  <p class="dv-body">Every shipment generates structured data. That data feeds models. Better models reduce failed deliveries. Fewer failures reduce cost. Lower cost attracts more shipments. The loop self-reinforces.</p>
+
+  <div style="margin-top:36px;">
+    <div class="flywheel-node"><div class="fw-num">01</div><div class="fw-text"><strong>Shipment created</strong> — address entered at checkout. Often informal, abbreviated, misspelled, or landmark-relative.</div></div>
+    <div class="fw-arrow">↓</div>
+    <div class="flywheel-node"><div class="fw-num">02</div><div class="fw-text"><strong>GPS telemetry</strong> — 1 billion+ daily pings from 100,000+ vehicles <span class="cite">Press Release Jun 2026</span> encode real road conditions, speeds, and vehicle-type constraints at national scale.</div></div>
+    <div class="fw-arrow">↓</div>
+    <div class="flywheel-node"><div class="fw-num">03</div><div class="fw-text"><strong>Delivery attempt</strong> — agent reaches the address, or fails to. Every outcome is a labeled data point: correct geocode, wrong geocode, ambiguous landmark, delivery failure reason.</div></div>
+    <div class="fw-arrow">↓</div>
+    <div class="flywheel-node"><div class="fw-num">04</div><div class="fw-text"><strong>Address correction</strong> — agent corrects or enriches the address in the field. Ground-truth label created. 3.6B+ cumulative shipments = 3.6B+ address resolution events. <span class="cite">miracuves.com</span></div></div>
+    <div class="fw-arrow">↓</div>
+    <div class="flywheel-node"><div class="fw-num">05</div><div class="fw-text"><strong>Landmark intelligence</strong> — which informal landmark names ("near blue water tank", "opposite SBI") correlate with which geocoordinates? Built over millions of deliveries, not scraped from databases.</div></div>
+    <div class="fw-arrow">↓</div>
+    <div class="flywheel-node"><div class="fw-num">06</div><div class="fw-text"><strong>Machine learning</strong> — Naksha LLM fine-tuned on this proprietary corpus. Dynamic reasoning loops replace static databases. Address resolution improves continuously. <span class="cite">delhivery.com/maps</span></div></div>
+    <div class="fw-arrow">↓</div>
+    <div class="flywheel-node"><div class="fw-num">07</div><div class="fw-text"><strong>Better routing → lower cost</strong> — improved address resolution = fewer failed deliveries = lower cost-per-shipment = competitive pricing advantage for Delhivery's core logistics business.</div></div>
+    <div class="fw-arrow">↓</div>
+    <div class="flywheel-node"><div class="fw-num">08</div><div class="fw-text"><strong>More shipments → repeat loop</strong> — 3.6B+ already accumulated. Every new shipment expands the training corpus. Competitors starting from zero face a compounding deficit that widens over time.</div></div>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 05 ADDRESS PROBLEM ═══════════ -->
+<section class="dv-section reveal" id="address">
+  <div class="dv-label">05 — The Problem</div>
+  <h2 class="dv-h2">India's addresses don't work like the rest of the world's</h2>
+  <p class="dv-body">India has ~19,000 pin codes serving 1.4 billion people across enormously diverse geographies — dense urban cores to villages where roads have no names. Delivery addresses are often <strong>informal, landmark-based, and structurally incomplete</strong>.</p>
+
+  <div style="margin-top:28px;">
+    <div class="address-card">
+      <div class="problem">Informal landmark reference</div>
+      "Near blue water tank, second lane after Hanuman Mandir, opposite SBI, Rampur"
+    </div>
+    <div class="address-card">
+      <div class="problem">Social reference</div>
+      "Sharma ji ke ghar ke paas, last house before the bridge"
+    </div>
+    <div class="address-card">
+      <div class="problem">Relative direction, no number</div>
+      "Behind the old post office, 3rd floor, C wing"
+    </div>
+    <div class="address-card">
+      <div class="problem">Village-level resolution</div>
+      "Village Sultanpur, near school, Rajasthan"
+    </div>
+  </div>
+
+  <p class="dv-body">Traditional mapping systems — trained on structured addresses with building numbers, named streets, and postal zones — struggle here. Consumer mapping tools are optimised for <strong>passenger navigation on named roads</strong>, not for resolving a delivery destination from "near blue water tank."</p>
+  <p class="dv-body">Logistics-generated intelligence differs fundamentally: built from <strong>delivery outcomes</strong>, not map databases. When a delivery agent successfully delivers to "near Hanuman Mandir, lane 2," that outcome encodes a geocoordinate match for that landmark phrase. Repeat across 3.6 billion shipments and you have something no consumer mapping company can replicate.</p>
+  <p class="dv-body">CTO Kapil Bharati at the Delhivery Maps launch: <em>"We built Delhivery Maps out of operational necessity to run India's largest logistics network intelligently and solve for unstructured addresses and commercial routing rules at massive scale."</em> <span class="cite">Delhivery Press Release, June 2026</span></p>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 06 NAKSHA ═══════════ -->
+<section class="dv-section reveal" id="naksha">
+  <div class="dv-label">06 — Inside Naksha LLM</div>
+  <h2 class="dv-h2">What Delhivery Maps actually is</h2>
+  <p class="dv-body">Launched commercially in June 2026 — but already powering 100% of Delhivery's logistics operations before external launch, across Express Parcel, PTL Freight, Supply Chain Services, and Delhivery Local. <span class="cite">delhivery.com/maps</span></p>
+
+  <div class="naksha-highlight">
+    <div class="dv-label" style="margin-bottom:12px;">What Naksha LLM is — from developer documentation</div>
+    <p style="font-size:14px;color:#C0C0C0;line-height:1.75;">"A proprietary suite of fine-tuned models, purpose-built to decode, cleanse, and structure complex Indian addresses into high-fidelity location intelligence. It replaces rigid databases with dynamic reasoning loops." <span class="cite">delhivery.com/maps/developer</span></p>
+    <div class="naksha-caps">
+      <div class="naksha-cap">
+        <div class="naksha-cap-title">STANDARDISE & ENRICH</div>
+        <div class="naksha-cap-desc">Corrects typos, fills missing pin codes and sub-localities, formats messy text into structured output</div>
+      </div>
+      <div class="naksha-cap">
+        <div class="naksha-cap-title">GEOCODE / REVERSE</div>
+        <div class="naksha-cap-desc">Unstructured text → lat/long and lat/long → human-readable addresses at multiple granularity levels</div>
+      </div>
+      <div class="naksha-cap">
+        <div class="naksha-cap-title">STRUCTURE & CLASSIFY</div>
+        <div class="naksha-cap-desc">Decomposes address into 15+ granular components; categorises property type; strips PII</div>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="dv-h3" style="margin-top:36px;margin-bottom:14px;">API Suite — publicly documented</h3>
+
+  <div class="naksha-api"><div class="api-name">Auto-Complete API</div><div class="api-desc">Suggests address completions as the user types. Reduces incorrect addresses at checkout, reducing downstream delivery failures.</div></div>
+  <div class="naksha-api"><div class="api-name">Geocoding API</div><div class="api-desc">"Converts free-form Indian addresses into precise geographic coordinates (latitude/longitude). Powered by Naksha LLM, it intelligently interprets informal, incomplete, or misspelled address text." <span class="cite">delhivery.com/maps/developer</span></div></div>
+  <div class="naksha-api"><div class="api-name">Reverse Geocoding API</div><div class="api-desc">"Converts geographic coordinates into human-readable addresses. Multi-Level Granularity: Returns structured address components from street-level to state-level." <span class="cite">delhivery.com/maps/developer</span></div></div>
+  <div class="naksha-api"><div class="api-name">Address Standardisation API</div><div class="api-desc">"Validates, corrects, and standardises messy Indian addresses into clean, structured components with a complete entity breakdown." Outputs 15+ granular components. <span class="cite">delhivery.com/maps/developer</span></div></div>
+  <div class="naksha-api"><div class="api-name">Vehicle-Aware Routing API</div><div class="api-desc">Route optimisation that accounts for vehicle type (two-wheelers, autos, trucks), heavy-vehicle speed constraints, and commercial road restrictions. Documented differentiator vs consumer mapping APIs. <span class="cite">Indian Startup News · delhivery.com/maps</span></div></div>
+  <div class="naksha-api"><div class="api-name">Distance Matrix API</div><div class="api-desc">Distance and travel time calculations between multiple origin-destination pairs at scale.</div></div>
+  <div class="naksha-api"><div class="api-name">Map Tiles API</div><div class="api-desc">Digital map tiles for rendering maps within external applications and logistics dashboards.</div></div>
+  <div class="naksha-api"><div class="api-name">MCP Server</div><div class="api-desc">"The Delhivery Maps MCP server exposes our core location APIs and Naksha LLM as MCP-compatible tools" — allowing developers to build AI workflows and autonomous logistics agents on top of the platform. <span class="cite">delhivery.com/maps</span></div></div>
+
+  <div class="no-data-box">
+    <div class="label">⚠ NOT PUBLICLY DISCLOSED AS OF RESEARCH DATE</div>
+    <p>Model architecture, parameter count, training data volume, inference infrastructure, GPU spend, benchmark accuracy scores, and pricing tiers are not present in public documentation.</p>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 07 MOAT ═══════════ -->
+<section class="dv-section reveal" id="moat">
+  <div class="dv-label">07 — The Moat Analysis</div>
+  <h2 class="dv-h2">Where the defensibility actually comes from</h2>
+  <p class="dv-body">Each dimension assessed on evidence. Confidence rated explicitly.</p>
+
+  <div class="moat-card">
+    <div class="moat-icon">🌐</div>
+    <div>
+      <div class="moat-title">Data flywheel at operational scale</div>
+      <div class="moat-body">Delhivery generated 2B+ historical shipments <span class="cite">voicendata.com citing Press Release</span> and receives 1B+ daily GPS pings <span class="cite">Delhivery Press Release</span>. This is not scraped data — it is ground-truth delivery outcomes. Every new shipment adds a labeled training signal that competitors without equivalent logistics scale cannot replicate.</div>
+      <div class="conf-badge conf-high">★★★★★ High confidence · Primary source</div>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-icon">🏗️</div>
+    <div>
+      <div class="moat-title">Internal dogfooding before external launch</div>
+      <div class="moat-body">Naksha LLM already powers 100% of Delhivery's logistics operations <span class="cite">delhivery.com/maps</span> — across Express Parcel, PTL, Supply Chain Services, and hyperlocal. The platform has been stress-tested at national scale before any external customer. Commercialisation monetises what is already proven infrastructure.</div>
+      <div class="conf-badge conf-high">★★★★★ High confidence · Company stated</div>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-icon">📍</div>
+    <div>
+      <div class="moat-title">India-specific address corpus from delivery outcomes</div>
+      <div class="moat-body">Naksha LLM is "Trained on billions of delivery addresses to seamlessly master complex, informal local formats." <span class="cite">delhivery.com/maps/developer</span> India's informal addressing system requires training data that can only be generated by actually delivering to these addresses. Foreign mapping providers have no equivalent corpus.</div>
+      <div class="conf-badge conf-high">★★★★☆ High confidence · Developer documentation</div>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-icon">🚛</div>
+    <div>
+      <div class="moat-title">Logistics-specific routing intelligence</div>
+      <div class="moat-body">Consumer mapping tools optimize for passenger cars. Delhivery Maps integrates vehicle type (two-wheeler, auto, truck), heavy-vehicle speed constraints, and commercial routing rules <span class="cite">Indian Startup News · developer docs</span>. This is a distinct category from consumer navigation — one that Google Maps and Ola Maps are not natively built for.</div>
+      <div class="conf-badge conf-high">★★★★☆ High confidence · Multiple sources</div>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-icon">🔁</div>
+    <div>
+      <div class="moat-title">Network effects (nascent)</div>
+      <div class="moat-body">As more enterprises use Delhivery Maps, each API call generates additional location validation signal. The platform improves with usage. However, external adoption is newly launched as of June 2026 — external network effects are <em>hypothesis</em>, not yet demonstrated at scale.</div>
+      <div class="conf-badge conf-med">★★★☆☆ Medium confidence · Analysis, not yet demonstrated</div>
+    </div>
+  </div>
+
+  <div class="moat-card">
+    <div class="moat-icon">🔒</div>
+    <div>
+      <div class="moat-title">Switching costs for enterprise customers</div>
+      <div class="moat-body">Enterprises integrating Delhivery's full stack — express parcel, PTL, supply chain software, now mapping APIs — face high switching costs across the stack. 52,000+ customers <span class="cite">Machine Maker</span>, ₹10,486 Cr FY26 revenue <span class="cite">Inc42</span>. Mapping-specific switching cost is structural but not yet independently measured.</div>
+      <div class="conf-badge conf-med">★★★☆☆ Medium confidence · Structural argument</div>
+    </div>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 08 COMPETITIVE ═══════════ -->
+<section class="dv-section-wide reveal" id="competitive">
+  <div class="dv-label">08 — Competitive Landscape</div>
+  <h2 class="dv-h2">Capability comparison — documented only</h2>
+  <p class="dv-body">Every cell is sourced. "Unknown" = not publicly documented. No winners are declared — only documented capabilities are compared.</p>
+  <div class="table-wrap">
+    <table class="comp-table">
+      <thead>
+        <tr>
+          <th class="feature-col">Capability</th>
+          <th style="color:#FFD100;">Delhivery Maps</th>
+          <th>Google Maps</th>
+          <th>Mappls</th>
+          <th>Ola Maps</th>
+          <th>OpenStreetMap</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="feature-col">Consumer navigation</td>
+          <td class="delhivery-col"><span class="cross">✗</span> Not primary use case</td>
+          <td><span class="check">✓</span> Core product</td>
+          <td><span class="check">✓</span> Consumer app</td>
+          <td><span class="check">✓</span> Core product</td>
+          <td><span class="partial">~</span> Community</td>
+        </tr>
+        <tr>
+          <td class="feature-col">Fleet routing</td>
+          <td class="delhivery-col"><span class="check">✓</span> Vehicle-aware API</td>
+          <td><span class="partial">~</span> Fleet product</td>
+          <td><span class="partial">~</span> Enterprise</td>
+          <td><span class="partial">~</span> Mobility focus</td>
+          <td><span class="cross">✗</span> Not native</td>
+        </tr>
+        <tr>
+          <td class="feature-col">India informal address parsing</td>
+          <td class="delhivery-col"><span class="check">✓</span> Naksha LLM, 15+ components</td>
+          <td><span class="partial">~</span> Partial, consumer</td>
+          <td><span class="partial">~</span> India-specific</td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="cross">✗</span> Structured only</td>
+        </tr>
+        <tr>
+          <td class="feature-col">Logistics-specific APIs</td>
+          <td class="delhivery-col"><span class="check">✓</span> 7+ documented APIs</td>
+          <td><span class="partial">~</span> General Maps APIs</td>
+          <td><span class="partial">~</span> Enterprise APIs</td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="cross">✗</span> No SLA</td>
+        </tr>
+        <tr>
+          <td class="feature-col">Vehicle-type constraints</td>
+          <td class="delhivery-col"><span class="check">✓</span> 2W, auto, truck</td>
+          <td><span class="partial">~</span> Some restrictions</td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="partial">~</span> Data, varies by API</td>
+        </tr>
+        <tr>
+          <td class="feature-col">Ground-truth delivery data</td>
+          <td class="delhivery-col"><span class="check">✓</span> 3.6B+ shipments</td>
+          <td><span class="cross">✗</span> No logistics ops</td>
+          <td><span class="cross">✗</span> No logistics ops</td>
+          <td><span class="cross">✗</span> Rides, not parcels</td>
+          <td><span class="cross">✗</span> Community only</td>
+        </tr>
+        <tr>
+          <td class="feature-col">MCP / AI agent support</td>
+          <td class="delhivery-col"><span class="check">✓</span> MCP server live</td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="cross">✗</span> Open data</td>
+        </tr>
+        <tr>
+          <td class="feature-col">Commercial enterprise APIs</td>
+          <td class="delhivery-col"><span class="check">✓</span> Launched Jun 2026</td>
+          <td><span class="check">✓</span> Maps Platform</td>
+          <td><span class="check">✓</span> Enterprise APIs</td>
+          <td><span class="partial">~</span> Beta/limited</td>
+          <td><span class="partial">~</span> Self-hosted</td>
+        </tr>
+        <tr>
+          <td class="feature-col">Daily GPS telemetry depth</td>
+          <td class="delhivery-col"><span class="check">✓</span> 1B+ pings/day, fleet</td>
+          <td><span class="partial">~</span> Crowdsourced, consumer</td>
+          <td><span class="unk">Unknown</span></td>
+          <td><span class="partial">~</span> Ride GPS data</td>
+          <td><span class="cross">✗</span> None</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p style="font-size:11px;color:#3a3a3a;margin-top:14px;">Sources: Delhivery developer docs · logisticsinsider.in · fonearena.com · Google Maps Platform docs · Mappls enterprise docs · OSM documentation. Competitor unknowns reflect absence of public documentation, not absence of capability.</p>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 09 + 10 STRENGTHS & WEAKNESSES ═══════════ -->
+<section class="dv-section reveal" id="strengths">
+  <div class="dv-label">09 & 10 — Strengths & Weaknesses</div>
+  <h2 class="dv-h2">Evidence-backed only. No spin.</h2>
+
+  <h3 class="dv-h3" style="margin-top:36px;color:#16C784;margin-bottom:16px;">Documented strengths</h3>
+
+  <div class="sw-item">
+    <div class="sw-title">Operational data at a scale no startup can replicate</div>
+    <div class="sw-body">3.6B+ cumulative shipments <span class="cite">company disclosure</span> = 3.6B+ labeled address-resolution events. A new entrant would need years of national logistics operations to approach this corpus size.</div>
+  </div>
+  <div class="sw-item">
+    <div class="sw-title">Internal production deployment before commercial launch</div>
+    <div class="sw-body">Naksha LLM replaced third-party mapping across all business lines before going external <span class="cite">delhivery.com/maps</span>. Validated at 1B+ GPS pings/day in production — not in a lab. Commercial launch monetises proven infrastructure.</div>
+  </div>
+  <div class="sw-item">
+    <div class="sw-title">India-specific training from delivery outcomes, not map databases</div>
+    <div class="sw-body">Consumer mapping companies have no equivalent of field-validated address corrections at delivery scale. Foreign providers face a category-specific data gap that money alone cannot solve quickly.</div>
+  </div>
+  <div class="sw-item">
+    <div class="sw-title">First mover in logistics-native commercial mapping APIs</div>
+    <div class="sw-body">No other Indian logistics company has commercially launched an equivalent as of June 2026. Described as "India's first AI-native mapping suite" at launch. <span class="cite">medianews4u.com citing press release</span></div>
+  </div>
+  <div class="sw-item">
+    <div class="sw-title">Full-year profitability achieved (FY25)</div>
+    <div class="sw-body">FY25 marked the first full year of PAT profitability at ₹162 Cr <span class="cite">ICICI Direct</span>, vs ₹249 Cr loss in FY24. Financial stability enables long-term investment in data infrastructure without survival pressure.</div>
+  </div>
+
+  <h3 class="dv-h3" style="margin-top:48px;color:#F4A261;margin-bottom:16px;">Documented weaknesses / risks</h3>
+
+  <div class="sw-item">
+    <div class="sw-title">India-only applicability</div>
+    <div class="sw-body">The address corpus and routing intelligence is India-specific. International expansion of this data moat would require replicating years of logistics operations in new geographies — a significant cost and time barrier.</div>
+  </div>
+  <div class="sw-item">
+    <div class="sw-title">Competing against entrenched global mapping providers</div>
+    <div class="sw-body">Google Maps Platform has deep enterprise relationships, SDKs in every developer's stack, and a global brand. Winning enterprise customers requires clear differentiation on India logistics use cases — not just parity.</div>
+  </div>
+  <div class="sw-item">
+    <div class="sw-title">Commercial API adoption is unproven externally</div>
+    <div class="sw-body">Delhivery Maps launched in June 2026. External customer traction, API call volumes, and revenue from this new business line are <strong style="color:#F4A261;">not publicly disclosed</strong> as of this research date.</div>
+  </div>
+  <div class="sw-item">
+    <div class="sw-title">Revenue concentration in express parcel</div>
+    <div class="sw-body">Express parcel remains the dominant revenue segment at ~65% <span class="cite">portersfiveforce.com</span>, making overall revenue sensitive to e-commerce seasonality and competitor pricing pressure from Ecom Express-era market dynamics.</div>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 11 UNKNOWNS ═══════════ -->
+<section class="dv-section reveal" id="unknowns">
+  <div class="dv-label">11 — Things We Don't Know</div>
+  <h2 class="dv-h2">Honest gaps. Not guesses.</h2>
+  <p class="dv-body">The following have no public evidence as of June 2026. Displaying them is more useful than omitting them.</p>
+
+  <div style="margin-top:32px;">
+    <div class="unknown-item"><div class="unknown-label">Naksha LLM architecture</div><div class="unknown-val">No public evidence available</div></div>
+    <div class="unknown-item"><div class="unknown-label">Model parameter count</div><div class="unknown-val">No public evidence available</div></div>
+    <div class="unknown-item"><div class="unknown-label">Inference cost / GPU infrastructure</div><div class="unknown-val">No public evidence available</div></div>
+    <div class="unknown-item"><div class="unknown-label">External API revenue</div><div class="unknown-val">No public evidence available — product launched June 2026</div></div>
+    <div class="unknown-item"><div class="unknown-label">Number of external API customers</div><div class="unknown-val">No public evidence available</div></div>
+    <div class="unknown-item"><div class="unknown-label">Address resolution accuracy benchmarks</div><div class="unknown-val">No third-party benchmark published</div></div>
+    <div class="unknown-item"><div class="unknown-label">Geocoding accuracy vs Google Maps</div><div class="unknown-val">No public comparison available</div></div>
+    <div class="unknown-item"><div class="unknown-label">Maps API pricing</div><div class="unknown-val">Not publicly listed on delhivery.com/maps as of research date</div></div>
+    <div class="unknown-item"><div class="unknown-label">Customer retention / NRR on logistics core</div><div class="unknown-val">No public churn or NRR data disclosed</div></div>
+    <div class="unknown-item"><div class="unknown-label">Training data volume for Naksha LLM</div><div class="unknown-val">Only stated as "billions of delivery addresses" — no exact figure</div></div>
+    <div class="unknown-item"><div class="unknown-label">AI / maps team headcount</div><div class="unknown-val">No public evidence available</div></div>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 12 FUTURE ═══════════ -->
+<section class="dv-section reveal" id="future">
+  <div class="dv-label">12 — Future Possibilities</div>
+  <h2 class="dv-h2">Evidence, analysis, hypothesis — clearly separated</h2>
+
+  <div class="future-block future-ev">
+    <div class="future-label">EVIDENCE (stated or demonstrated)</div>
+    <p>Delhivery launched Delhivery Financial Services as a subsidiary (January 2026) <span class="cite">Indian Startup News</span>. Delhivery Direct (B2C hyperlocal on-demand) and Rapid (quick-commerce dark stores) are active and growing business lines <span class="cite">Inc42</span>. AI agent-powered transport management system "Delhivery One SmartAs" is listed as a new initiative in the latest results release <span class="cite">Indian Startup News</span>.</p>
+  </div>
+
+  <div class="future-block future-an">
+    <div class="future-label">ANALYSIS (reasoned from evidence)</div>
+    <p>As Delhivery Maps adoption grows among external enterprises — e-commerce checkouts, quick-commerce dispatch, ride-hailing — each API call generates additional location validation signal. This would expand the training corpus beyond Delhivery's own logistics, potentially creating a broader India address intelligence network. The MCP server architecture positions Naksha LLM as infrastructure for AI agents — a rapidly growing category as of 2026.</p>
+  </div>
+
+  <div class="future-block future-hy">
+    <div class="future-label">HYPOTHESIS (unverified speculation — labeled as such)</div>
+    <p>If Delhivery's address corpus becomes the de facto standard for Indian location intelligence, it could position the company as infrastructure rather than a logistics provider — similar to how AWS emerged from Amazon's internal cloud needs. Entry into financial services might eventually integrate location-validated identity verification. These are hypotheses, not predictions.</p>
+  </div>
+</section>
+
+<div class="dv-divider"></div>
+
+<!-- ═══════════ 13 SOURCES ═══════════ -->
+<section class="dv-section reveal" id="sources">
+  <div class="dv-label">13 — Primary Sources</div>
+  <h2 class="dv-h2">Every claim traceable</h2>
+
+  <div class="source-group">
+    <div class="source-group-title">Company — Official</div>
+    <div class="source-item"><div class="source-dot"></div><span>Delhivery Maps product page — delhivery.com/maps (accessed June 2026)</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>Delhivery Maps Developer Portal — delhivery.com/maps/developer (accessed June 2026)</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>Delhivery Press Release: "Delhivery Launches Delhivery Maps" (June 2026, via mediainfoline.com, fonearena.com)</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>Delhivery Annual Report FY2024-25</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>Delhivery Investor Relations — delhivery.com/company/investor-relations</span></div>
+  </div>
+
+  <div class="source-group">
+    <div class="source-group-title">Analyst & Research</div>
+    <div class="source-item"><div class="source-dot"></div><span>Motilal Oswal Initiating Coverage Note, July 2025 — network metrics, infrastructure details, timeline milestones</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>ICICI Direct Quarterly Results Analysis — quarterly financials, FY25 PAT ₹162 Cr, revenue figures</span></div>
+  </div>
+
+  <div class="source-group">
+    <div class="source-group-title">Press — Delhivery Maps Launch (June 2026)</div>
+    <div class="source-item"><div class="source-dot"></div><span>Inc42: "Delhivery Launches Mapping Platform For Logistics Businesses" — FY26 financials, Naksha LLM details</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>Indian Startup News: "Delhivery launches AI-native maps platform" — FY26 revenue ₹10,486 Cr</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>Logistics Insider: "Delhivery Maps Launches as India's First Logistics-Focused AI Mapping Platform"</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>voicendata.com: "Delhivery Expands into Geospatial Technology" — 2B+ shipments figure</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>mobigyaan.com · fonearena.com · medianews4u.com · themachinemaker.com — launch coverage</span></div>
+  </div>
+
+  <div class="source-group">
+    <div class="source-group-title">Corporate History & Background</div>
+    <div class="source-item"><div class="source-dot"></div><span>Wikipedia: "Delhivery" — founding history, IPO details, funding rounds</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>Grokipedia: "Delhivery" — detailed history citing Annual Reports and company disclosures</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>pestel-analysis.com: Delhivery analysis — FY24/FY25 revenue, Ecom Express acquisition</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>startupintros.com · listofceo.com — funding history, ownership structure</span></div>
+  </div>
+
+  <div class="source-group">
+    <div class="source-group-title">Infrastructure & Operations</div>
+    <div class="source-item"><div class="source-dot"></div><span>markhub24.com: "Delhivery's Logistics Infrastructure Strategy" — hub-and-spoke model, Lonad gateway</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>congruenceadvisers.com: "Delhivery Ltd Share Analysis" — 18,700+ pin codes, sort centers, personnel</span></div>
+    <div class="source-item"><div class="source-dot"></div><span>miracuves.com: "What is Delhivery" — 3.6B+ cumulative shipments, ₹8,932 Cr FY25 revenue</span></div>
+  </div>
+
+  <div class="disclaimer">
+    RESEARCH DATE: JUNE / JULY 2026 &nbsp;·&nbsp; ALL FIGURES FROM CITED SOURCES &nbsp;·&nbsp; NO ASSUMPTIONS PRESENTED AS FACTS<br>
+    UNKNOWN = NO PUBLIC EVIDENCE FOUND &nbsp;·&nbsp; THIS IS NOT INVESTMENT ADVICE &nbsp;·&nbsp; NOT AFFILIATED WITH DELHIVERY
+  </div>
+</section>
+
+<script>
+  // ── SCROLL TO ──
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.dv-nav button').forEach(b => b.classList.remove('active'));
+    const nb = document.getElementById('nav-' + id);
+    if (nb) nb.classList.add('active');
+  }
+
+  // ── CANVAS GPS DOTS ──
+  (function() {
+    const canvas = document.getElementById('hero-canvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    let W, H, dots = [];
+
+    function resize() {
+      W = canvas.width = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    for (let i = 0; i < 80; i++) {
+      dots.push({
+        x: Math.random() * W, y: Math.random() * H,
+        vx: (Math.random() - .5) * .3, vy: (Math.random() - .5) * .3,
+        r: Math.random() * 1.8 + .8,
+        a: Math.random() * .35 + .05,
+        pa: Math.random() * Math.PI * 2,
+        ps: Math.random() * .015 + .005
+      });
+    }
+
+    function draw() {
+      W = canvas.width = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+      ctx.clearRect(0, 0, W, H);
+      dots.forEach(d => {
+        d.x += d.vx; d.y += d.vy; d.pa += d.ps;
+        if (d.x < 0) d.x = W; if (d.x > W) d.x = 0;
+        if (d.y < 0) d.y = H; if (d.y > H) d.y = 0;
+        const alpha = d.a + Math.sin(d.pa) * d.a * .5;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,209,0,${alpha})`;
+        ctx.fill();
+      });
+      // faint connection lines between nearby dots
+      for (let i = 0; i < dots.length; i++) {
+        for (let j = i + 1; j < dots.length; j++) {
+          const dx = dots[i].x - dots[j].x;
+          const dy = dots[i].y - dots[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 80) {
+            ctx.beginPath();
+            ctx.moveTo(dots[i].x, dots[i].y);
+            ctx.lineTo(dots[j].x, dots[j].y);
+            ctx.strokeStyle = `rgba(255,209,0,${.04 * (1 - dist / 80)})`;
+            ctx.lineWidth = .5;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+    draw();
+  })();
+
+  // ── REVENUE BAR ANIMATION ──
+  (function() {
+    const wrap = document.getElementById('rev-bars');
+    if (!wrap) return;
+    let fired = false;
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !fired) {
+        fired = true;
+        wrap.querySelectorAll('.rev-bar-fill').forEach(b => {
+          b.style.width = b.dataset.pct + '%';
+        });
+      }
+    }, { threshold: .3 });
+    obs.observe(wrap);
+  })();
+
+  // ── SCROLL REVEAL ──
+  (function() {
+    const els = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: .08 });
+    els.forEach(el => obs.observe(el));
+  })();
+
+  // ── NAV ACTIVE ON SCROLL ──
+  (function() {
+    const ids = ['hero','question','timeline','scale','flywheel','address','naksha','moat','competitive','strengths','unknowns','future','sources'];
+    const navMap = { strengths: 'moat', future: 'unknowns' };
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const id = navMap[e.target.id] || e.target.id;
+          document.querySelectorAll('.dv-nav button').forEach(b => b.classList.remove('active'));
+          const nb = document.getElementById('nav-' + id);
+          if (nb) nb.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-20% 0px -65% 0px' });
+    ids.forEach(id => { const el = document.getElementById(id); if (el) obs.observe(el); });
+  })();
+</script>
+</body>
+</html>
